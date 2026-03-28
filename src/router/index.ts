@@ -6,7 +6,6 @@
 
 // Composables
 import { createRouter, createWebHistory } from 'vue-router'
-import StandardWorkflow from '@/pages/campaign/StandardWorkflow.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -24,7 +23,7 @@ const router = createRouter({
     },
     {
       path: '/campaign/standard',
-      component: StandardWorkflow,
+      component: () => import('@/pages/campaign/StandardWorkflow.vue'),
     },
   ],
 })

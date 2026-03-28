@@ -47,7 +47,7 @@
         v-for="item in navItems"
         :key="item.label"
         active-class="nav-active"
-        class="mb-1 text-body-2"
+        :class="['mb-1 text-body-2', route.path.startsWith(item.baseRoute) ? 'nav-active' : '']"
         rounded="lg"
         :title="item.label"
         :to="item.to"
@@ -61,7 +61,7 @@
               height="18"
               :src="item.svgSrc"
               width="18"
-            />
+            >
           </span>
         </template>
       </v-list-item>
@@ -85,11 +85,12 @@
             Admin
           </v-list-item-subtitle>
           <template #append>
-            <v-btn border
-                   icon
-                   rounded="lg"
-                   size="small"
-                   variant="outlined"
+            <v-btn
+              border
+              icon
+              rounded="lg"
+              size="small"
+              variant="outlined"
             >
               <v-img height="20" src="/svg/logout.svg" width="20" />
             </v-btn>
@@ -115,7 +116,6 @@
           divided
           rounded="xl"
           variant="outlined"
-          @update:model-value="onThemeChange"
         >
           <v-btn class="flex-1-1" size="default" value="light">
             <v-icon size="16" start>mdi-weather-sunny</v-icon>
@@ -133,19 +133,21 @@
 
 <script setup lang="ts">
   import { ref } from 'vue'
-  import { useDisplay, useTheme } from 'vuetify'
+  import { useRoute } from 'vue-router'
+  import { useDisplay } from 'vuetify'
 
   const { mdAndUp } = useDisplay()
-  const vuetifyTheme = useTheme()
+  // const vuetifyTheme = useTheme()
+  const route = useRoute()
 
   const drawer = ref(true)
   const theme = ref<'light' | 'dark'>('light')
 
-  function onThemeChange (val: 'light' | 'dark') {
-    if (val) vuetifyTheme.change(val)
-  }
+  // function onThemeChange (val: 'light' | 'dark') {
+  //   if (val) vuetifyTheme.change(val)
+  // }
   const navItems = [
-    { label: 'Campaign', to: '/campaign', icon: null, svgSrc: '/svg/marketing.svg' },
+    { label: 'Campaign', to: '/campaign', baseRoute: '/campaign', icon: null, svgSrc: '/svg/marketing.svg' },
   ]
 
   defineExpose({ drawer })

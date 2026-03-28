@@ -21,7 +21,7 @@
     >
       <template #prepend>
         <v-icon class="mr-1" color="primary" size="16">
-          mdi-home-outline
+          mdi-home-outlines
         </v-icon>
       </template>
 
